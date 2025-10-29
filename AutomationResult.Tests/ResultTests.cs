@@ -3,6 +3,9 @@ using System;
 
 namespace NanoDNA.AutomationResults.Tests
 {
+    /// <summary>
+    /// Tests for the <see cref="Result{T}"/> class.
+    /// </summary>
     internal class ResultTests
     {
         /// <summary>
