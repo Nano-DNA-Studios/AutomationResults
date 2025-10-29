@@ -4,8 +4,8 @@
     /// Represents the Result of an Operation.
     /// Stores a payload within <see cref="Data"/> and an Optional <see cref="Message"/>
     /// </summary>
-    /// <typeparam name="T">The Type of the Payload stored within <see cref="Data"/>. Must be a reference type (<c>where T : class</c>)</typeparam>
-    public class Result<T> where T : class
+    /// <typeparam name="T">The Type of the Payload stored within <see cref="Data"/></typeparam>
+    public class Result<T>
     {
         /// <summary>
         /// Optional message that described the result (eg. note or status)
