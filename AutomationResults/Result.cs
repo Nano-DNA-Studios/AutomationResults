@@ -20,10 +20,15 @@ namespace NanoDNA.AutomationResults
         public T Data { get; }
 
         /// <summary>
-        /// Initializes a new Instance of the <see cref="Result{T}"/> class, a
+        /// True if <see cref="Message"/> is not empty, <see langword="null"/> or whitespace
         /// </summary>
-        /// <param name="data"></param>
-        /// <param name="message"></param>
+        public bool HasMessage => !string.IsNullOrWhiteSpace(Message);
+
+        /// <summary>
+        /// Initializes a new Instance of the <see cref="Result{T}"/> class, a data payload must be provided with an optional message 
+        /// </summary>
+        /// <param name="data">The data payload for the Result</param>
+        /// <param name="message">The optional message explaining the result</param>
         public Result(T data, string? message = null)
         {
             Data = data;
