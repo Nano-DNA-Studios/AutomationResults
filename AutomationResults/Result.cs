@@ -1,5 +1,4 @@
-﻿
-namespace NanoDNA.AutomationResults
+﻿namespace NanoDNA.AutomationResults
 {
     /// <summary>
     /// Represents the Result of an Operation.
@@ -32,7 +31,9 @@ namespace NanoDNA.AutomationResults
         public Result(T data, string? message = null)
         {
             Data = data;
-            Message = message;
+
+            if (message is not null)
+                Message = message;
         }
     }
 }
