@@ -32,7 +32,7 @@
         {
             Data = data;
 
-            if (message is not null)
+            if (!string.IsNullOrWhiteSpace(message))
                 Message = message;
         }
     }
