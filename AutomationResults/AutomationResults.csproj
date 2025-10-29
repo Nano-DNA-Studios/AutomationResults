@@ -31,4 +31,14 @@
 		<None Include="..\.github\workflows\test.yml" Link="Workflows\test.yml" />
 	</ItemGroup>
 
+	<!-- NuGet Package References -->
+	<ItemGroup>
+		<PackageReference Include="NLog" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Update="NLog.config">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
 </Project>
