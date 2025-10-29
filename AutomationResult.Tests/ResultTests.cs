@@ -1,6 +1,5 @@
 ﻿using NUnit.Framework;
 using System;
-using System.Security.Cryptography.X509Certificates;
 
 namespace NanoDNA.AutomationResults.Tests
 {
@@ -146,6 +145,9 @@ namespace NanoDNA.AutomationResults.Tests
             Assert.That(resultObject.Message, Is.Null);
         }
 
+        /// <summary>
+        /// Tests the Initialization of the <see cref="Result{T}"/> class with a complex type.
+        /// </summary>
         [Test]
         public void TestResultConstructorComplexType()
         {
@@ -173,6 +175,9 @@ namespace NanoDNA.AutomationResults.Tests
             Assert.That(resultComplex.Message, Is.EqualTo(message));
         }
 
+        /// <summary>
+        /// Tests the Initialization of the <see cref="Result{T}"/> class with a <see cref="ProcessOutcome"/> type.
+        /// </summary>
         [Test]
         public void TestResultConstructorProcessOutcome()
         {
@@ -228,6 +233,9 @@ namespace NanoDNA.AutomationResults.Tests
             Assert.That(resultError.Data.IsError, Is.True);
         }
 
+        /// <summary>
+        /// Tests the Initialization of the <see cref="Result{T}"/> class with a <see cref="ProcessOutcome"/> type without messages.
+        /// </summary>
         [Test]
         public void TestResultConstructorProcessOutcomeNoMessage()
         {
@@ -279,6 +287,9 @@ namespace NanoDNA.AutomationResults.Tests
             Assert.That(resultError.Data.IsError, Is.True);
         }
 
+        /// <summary>
+        /// Tests the <see cref="Result{T}.HasMessage"/> property of the <see cref="Result{T}"/> class.
+        /// </summary>
         [Test]
         public void TestResultHasMessage()
         {
