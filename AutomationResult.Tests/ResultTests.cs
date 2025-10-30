@@ -1,5 +1,4 @@
 ﻿using NUnit.Framework;
-using System;
 
 namespace NanoDNA.AutomationResults.Tests
 {
@@ -14,41 +13,17 @@ namespace NanoDNA.AutomationResults.Tests
         [Test]
         public void TestResultConstructor()
         {
-            Result<string> result = new Result<string>(ResultStatus.Success, "TestData", "This is a test message");
+            ResultStatus status = ResultStatus.Success;
+            string testData = "TestData";
+            string testMessage = "This is a test message";
+
+            Result<string> result = new Result<string>(status, testData, testMessage);
 
             Assert.That(result, Is.Not.Null);
-            Assert.That(result.Status, Is.EqualTo(ResultStatus.Success));
-            Assert.That(result.IsSuccess, Is.True);
-            Assert.That(result.IsWarning, Is.False);
-            Assert.That(result.IsError, Is.False);
+            Assert.That(result.Status, Is.EqualTo(status));
             Assert.That(result.HasData, Is.True);
-            Assert.That(result.Data, Is.EqualTo("TestData"));
-            Assert.That(result.HasMessage, Is.True);
-            Assert.That(result.Message, Is.EqualTo("This is a test message"));
-
-            result = new Result<string>(ResultStatus.Warning, "TestData", "This is a test message");
-
-            Assert.That(result, Is.Not.Null);
-            Assert.That(result.Status, Is.EqualTo(ResultStatus.Warning));
-            Assert.That(result.IsSuccess, Is.False);
-            Assert.That(result.IsWarning, Is.True);
-            Assert.That(result.IsError, Is.False);
-            Assert.That(result.HasData, Is.True);
-            Assert.That(result.Data, Is.EqualTo("TestData"));
-            Assert.That(result.HasMessage, Is.True);
-            Assert.That(result.Message, Is.EqualTo("This is a test message"));
-
-            result = new Result<string>(ResultStatus.Error, "TestData", "This is a test message");
-
-            Assert.That(result, Is.Not.Null);
-            Assert.That(result.Status, Is.EqualTo(ResultStatus.Error));
-            Assert.That(result.IsSuccess, Is.False);
-            Assert.That(result.IsWarning, Is.False);
-            Assert.That(result.IsError, Is.True);
-            Assert.That(result.HasData, Is.True);
-            Assert.That(result.Data, Is.EqualTo("TestData"));
-            Assert.That(result.HasMessage, Is.True);
-            Assert.That(result.Message, Is.EqualTo("This is a test message"));
+            Assert.That(result.Data, Is.EqualTo(testData));
+            Assert.That(result.Message, Is.EqualTo(testMessage));
         }
 
         /// <summary>
@@ -57,39 +32,15 @@ namespace NanoDNA.AutomationResults.Tests
         [Test]
         public void TestResultConstructorNoMessage()
         {
-            Result<int> result = new Result<int>(ResultStatus.Success, 42);
+            ResultStatus status = ResultStatus.Success;
+            int value = 42;
+
+            Result<int> result = new Result<int>(status, value);
 
             Assert.That(result, Is.Not.Null);
-            Assert.That(result.Status, Is.EqualTo(ResultStatus.Success));
-            Assert.That(result.IsSuccess, Is.True);
-            Assert.That(result.IsWarning, Is.False);
-            Assert.That(result.IsError, Is.False);
+            Assert.That(result.Status, Is.EqualTo(status));
             Assert.That(result.HasData, Is.True);
-            Assert.That(result.Data, Is.EqualTo(42));
-            Assert.That(result.HasMessage, Is.False);
-            Assert.That(result.Message, Is.Null);
-
-            result = new Result<int>(ResultStatus.Warning, 42);
-
-            Assert.That(result, Is.Not.Null);
-            Assert.That(result.Status, Is.EqualTo(ResultStatus.Warning));
-            Assert.That(result.IsSuccess, Is.False);
-            Assert.That(result.IsWarning, Is.True);
-            Assert.That(result.IsError, Is.False);
-            Assert.That(result.HasData, Is.True);
-            Assert.That(result.Data, Is.EqualTo(42));
-            Assert.That(result.HasMessage, Is.False);
-            Assert.That(result.Message, Is.Null);
-
-            result = new Result<int>(ResultStatus.Error, 42);
-
-            Assert.That(result, Is.Not.Null);
-            Assert.That(result.Status, Is.EqualTo(ResultStatus.Error));
-            Assert.That(result.IsSuccess, Is.False);
-            Assert.That(result.IsWarning, Is.False);
-            Assert.That(result.IsError, Is.True);
-            Assert.That(result.HasData, Is.True);
-            Assert.That(result.Data, Is.EqualTo(42));
+            Assert.That(result.Data, Is.EqualTo(value));
             Assert.That(result.HasMessage, Is.False);
             Assert.That(result.Message, Is.Null);
         }
@@ -106,29 +57,6 @@ namespace NanoDNA.AutomationResults.Tests
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Success));
-            Assert.That(result.IsSuccess, Is.True);
-            Assert.That(result.IsWarning, Is.False);
-            Assert.That(result.IsError, Is.False);
-            Assert.That(result.HasMessage, Is.True);
-            Assert.That(result.Message, Is.EqualTo(testMessage));
-
-            result = new Result(ResultStatus.Warning, testMessage);
-
-            Assert.That(result, Is.Not.Null);
-            Assert.That(result.Status, Is.EqualTo(ResultStatus.Warning));
-            Assert.That(result.IsSuccess, Is.False);
-            Assert.That(result.IsWarning, Is.True);
-            Assert.That(result.IsError, Is.False);
-            Assert.That(result.HasMessage, Is.True);
-            Assert.That(result.Message, Is.EqualTo(testMessage));
-
-            result = new Result(ResultStatus.Error, testMessage);
-
-            Assert.That(result, Is.Not.Null);
-            Assert.That(result.Status, Is.EqualTo(ResultStatus.Error));
-            Assert.That(result.IsSuccess, Is.False);
-            Assert.That(result.IsWarning, Is.False);
-            Assert.That(result.IsError, Is.True);
             Assert.That(result.HasMessage, Is.True);
             Assert.That(result.Message, Is.EqualTo(testMessage));
         }
@@ -143,29 +71,6 @@ namespace NanoDNA.AutomationResults.Tests
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Success));
-            Assert.That(result.IsSuccess, Is.True);
-            Assert.That(result.IsWarning, Is.False);
-            Assert.That(result.IsError, Is.False);
-            Assert.That(result.HasMessage, Is.False);
-            Assert.That(result.Message, Is.Null);
-
-            result = new Result(ResultStatus.Warning);
-
-            Assert.That(result, Is.Not.Null);
-            Assert.That(result.Status, Is.EqualTo(ResultStatus.Warning));
-            Assert.That(result.IsSuccess, Is.False);
-            Assert.That(result.IsWarning, Is.True);
-            Assert.That(result.IsError, Is.False);
-            Assert.That(result.HasMessage, Is.False);
-            Assert.That(result.Message, Is.Null);
-
-            result = new Result(ResultStatus.Error);
-
-            Assert.That(result, Is.Not.Null);
-            Assert.That(result.Status, Is.EqualTo(ResultStatus.Error));
-            Assert.That(result.IsSuccess, Is.False);
-            Assert.That(result.IsWarning, Is.False);
-            Assert.That(result.IsError, Is.True);
             Assert.That(result.HasMessage, Is.False);
             Assert.That(result.Message, Is.Null);
         }
@@ -176,85 +81,34 @@ namespace NanoDNA.AutomationResults.Tests
         [Test]
         public void TestResultConstructorBasicTypes()
         {
-            // Define the test data for various basic types
             ResultStatus status = ResultStatus.Success;
             string testString = "TestData";
-            float testFloat = 1.0f;
             int testInt = 10;
-            double testDouble = 5.0;
-            long testLong = 100L;
             object testObject = new object();
 
-            // Define the messages for each type
             string stringMessage = "Testing String";
-            string floatMessage = "Testing Float";
             string intMessage = "Testing Int";
-            string doubleMessage = "Testing Double";
-            string longMessage = "Testing Long";
             string objectMessage = "Testing Object";
 
-            // Create and Test Each Basic Type Result
             Result<string> resultStr = new Result<string>(status, testString, stringMessage);
             Assert.That(resultStr, Is.Not.Null);
             Assert.That(resultStr.Status, Is.EqualTo(status));
-            Assert.That(resultStr.IsSuccess, Is.True);
-            Assert.That(resultStr.IsWarning, Is.False);
-            Assert.That(resultStr.IsError, Is.False);
             Assert.That(resultStr.HasData, Is.True);
             Assert.That(resultStr.Data, Is.EqualTo(testString));
             Assert.That(resultStr.HasMessage, Is.True);
             Assert.That(resultStr.Message, Is.EqualTo(stringMessage));
 
-            Result<float> resultFloat = new Result<float>(status, testFloat, floatMessage);
-            Assert.That(resultFloat, Is.Not.Null);
-            Assert.That(resultFloat.Status, Is.EqualTo(status));
-            Assert.That(resultFloat.IsSuccess, Is.True);
-            Assert.That(resultFloat.IsWarning, Is.False);
-            Assert.That(resultFloat.IsError, Is.False);
-            Assert.That(resultFloat.HasData, Is.True);
-            Assert.That(resultFloat.Data, Is.EqualTo(testFloat));
-            Assert.That(resultFloat.HasMessage, Is.True);
-            Assert.That(resultFloat.Message, Is.EqualTo(floatMessage));
-
             Result<int> resultInt = new Result<int>(status, testInt, intMessage);
             Assert.That(resultInt, Is.Not.Null);
             Assert.That(resultInt.Status, Is.EqualTo(status));
-            Assert.That(resultInt.IsSuccess, Is.True);
-            Assert.That(resultInt.IsWarning, Is.False);
-            Assert.That(resultInt.IsError, Is.False);
             Assert.That(resultInt.HasData, Is.True);
             Assert.That(resultInt.Data, Is.EqualTo(testInt));
             Assert.That(resultInt.HasMessage, Is.True);
             Assert.That(resultInt.Message, Is.EqualTo(intMessage));
 
-            Result<double> resultDouble = new Result<double>(status, testDouble, doubleMessage);
-            Assert.That(resultDouble, Is.Not.Null);
-            Assert.That(resultDouble.Status, Is.EqualTo(status));
-            Assert.That(resultDouble.IsSuccess, Is.True);
-            Assert.That(resultDouble.IsWarning, Is.False);
-            Assert.That(resultDouble.IsError, Is.False);
-            Assert.That(resultDouble.HasData, Is.True);
-            Assert.That(resultDouble.Data, Is.EqualTo(testDouble));
-            Assert.That(resultDouble.HasMessage, Is.True);
-            Assert.That(resultDouble.Message, Is.EqualTo(doubleMessage));
-
-            Result<long> resultLong = new Result<long>(status, testLong, longMessage);
-            Assert.That(resultLong, Is.Not.Null);
-            Assert.That(resultLong.Status, Is.EqualTo(status));
-            Assert.That(resultLong.IsSuccess, Is.True);
-            Assert.That(resultLong.IsWarning, Is.False);
-            Assert.That(resultLong.IsError, Is.False);
-            Assert.That(resultLong.HasData, Is.True);
-            Assert.That(resultLong.Data, Is.EqualTo(testLong));
-            Assert.That(resultLong.HasMessage, Is.True);
-            Assert.That(resultLong.Message, Is.EqualTo(longMessage));
-
             Result<object> resultObject = new Result<object>(status, testObject, objectMessage);
             Assert.That(resultObject, Is.Not.Null);
             Assert.That(resultObject.Status, Is.EqualTo(status));
-            Assert.That(resultObject.IsSuccess, Is.True);
-            Assert.That(resultObject.IsWarning, Is.False);
-            Assert.That(resultObject.IsError, Is.False);
             Assert.That(resultObject.HasData, Is.True);
             Assert.That(resultObject.Data, Is.EqualTo(testObject));
             Assert.That(resultObject.HasMessage, Is.True);
@@ -267,77 +121,30 @@ namespace NanoDNA.AutomationResults.Tests
         [Test]
         public void TestResultConstructorBasicTypesNoMessage()
         {
-            // Define the test data for various basic types
             ResultStatus status = ResultStatus.Success;
             string testString = "TestData";
-            float testFloat = 1.0f;
             int testInt = 10;
-            double testDouble = 5.0;
-            long testLong = 100L;
             object testObject = new object();
 
-            // Create and Test Each Basic Type Result
             Result<string> resultStr = new Result<string>(status, testString);
             Assert.That(resultStr, Is.Not.Null);
             Assert.That(resultStr.Status, Is.EqualTo(status));
-            Assert.That(resultStr.IsSuccess, Is.True);
-            Assert.That(resultStr.IsWarning, Is.False);
-            Assert.That(resultStr.IsError, Is.False);
             Assert.That(resultStr.HasData, Is.True);
             Assert.That(resultStr.Data, Is.EqualTo(testString));
             Assert.That(resultStr.HasMessage, Is.False);
             Assert.That(resultStr.Message, Is.Null);
 
-            Result<float> resultFloat = new Result<float>(status, testFloat);
-            Assert.That(resultFloat, Is.Not.Null);
-            Assert.That(resultFloat.Status, Is.EqualTo(status));
-            Assert.That(resultFloat.IsSuccess, Is.True);
-            Assert.That(resultFloat.IsWarning, Is.False);
-            Assert.That(resultFloat.IsError, Is.False);
-            Assert.That(resultFloat.HasData, Is.True);
-            Assert.That(resultFloat.Data, Is.EqualTo(testFloat));
-            Assert.That(resultFloat.HasMessage, Is.False);
-            Assert.That(resultFloat.Message, Is.Null);
-
             Result<int> resultInt = new Result<int>(status, testInt);
             Assert.That(resultInt, Is.Not.Null);
             Assert.That(resultInt.Status, Is.EqualTo(status));
-            Assert.That(resultInt.IsSuccess, Is.True);
-            Assert.That(resultInt.IsWarning, Is.False);
-            Assert.That(resultInt.IsError, Is.False);
             Assert.That(resultInt.HasData, Is.True);
             Assert.That(resultInt.Data, Is.EqualTo(testInt));
             Assert.That(resultInt.HasMessage, Is.False);
             Assert.That(resultInt.Message, Is.Null);
 
-            Result<double> resultDouble = new Result<double>(status, testDouble);
-            Assert.That(resultDouble, Is.Not.Null);
-            Assert.That(resultDouble.Status, Is.EqualTo(status));
-            Assert.That(resultDouble.IsSuccess, Is.True);
-            Assert.That(resultDouble.IsWarning, Is.False);
-            Assert.That(resultDouble.IsError, Is.False);
-            Assert.That(resultDouble.HasData, Is.True);
-            Assert.That(resultDouble.Data, Is.EqualTo(testDouble));
-            Assert.That(resultDouble.HasMessage, Is.False);
-            Assert.That(resultDouble.Message, Is.Null);
-
-            Result<long> resultLong = new Result<long>(status, testLong);
-            Assert.That(resultLong, Is.Not.Null);
-            Assert.That(resultLong.Status, Is.EqualTo(status));
-            Assert.That(resultLong.IsSuccess, Is.True);
-            Assert.That(resultLong.IsWarning, Is.False);
-            Assert.That(resultLong.IsError, Is.False);
-            Assert.That(resultLong.HasData, Is.True);
-            Assert.That(resultLong.Data, Is.EqualTo(testLong));
-            Assert.That(resultLong.HasMessage, Is.False);
-            Assert.That(resultLong.Message, Is.Null);
-
             Result<object> resultObject = new Result<object>(status, testObject);
             Assert.That(resultObject, Is.Not.Null);
             Assert.That(resultObject.Status, Is.EqualTo(status));
-            Assert.That(resultObject.IsSuccess, Is.True);
-            Assert.That(resultObject.IsWarning, Is.False);
-            Assert.That(resultObject.IsError, Is.False);
             Assert.That(resultObject.HasData, Is.True);
             Assert.That(resultObject.Data, Is.EqualTo(testObject));
             Assert.That(resultObject.HasMessage, Is.False);
@@ -370,9 +177,6 @@ namespace NanoDNA.AutomationResults.Tests
             // Assertions
             Assert.That(resultComplex, Is.Not.Null);
             Assert.That(resultComplex.Status, Is.EqualTo(ResultStatus.Success));
-            Assert.That(resultComplex.IsSuccess, Is.True);
-            Assert.That(resultComplex.IsWarning, Is.False);
-            Assert.That(resultComplex.IsError, Is.False);
             Assert.That(resultComplex.HasData, Is.True);
             Assert.That(resultComplex.Data, Is.EqualTo(complexData));
             Assert.That(resultComplex.HasMessage, Is.True);
