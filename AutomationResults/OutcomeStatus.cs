@@ -2,7 +2,7 @@
 namespace NanoDNA.AutomationResults
 {
     /// <summary>
-    /// Represents the Status of a <see cref="ProcessOutcome"/>, can be <see cref="Success"/>, <see cref="Warning"/> or <see cref="Error"/>.
+    /// Represents the Status of a <see cref="Outcome"/>, can be <see cref="Success"/>, <see cref="Warning"/> or <see cref="Error"/>.
     /// </summary>
     public enum OutcomeStatus
     {

@@ -3,11 +3,11 @@
 namespace NanoDNA.AutomationResults
 {
     /// <summary>
-    /// Represents the Generic Outcome of a Process.
+    /// Represents the Outcome of a Process.
     /// Stores a <see cref="OutcomeStatus"/> and an optional <see cref="Exception"/> if an Error occurred.
     /// Used to return a more detailed outcome of a Process than a simple Success/Failure boolean.
     /// </summary>
-    public class ProcessOutcome
+    public class Outcome
     {
         /// <summary>
         /// Optional Exception that occurred during the Process, if any.
@@ -36,17 +36,17 @@ namespace NanoDNA.AutomationResults
         public bool IsError => Status == OutcomeStatus.Error;
 
         /// <summary>
-        /// The Status of the <see cref="ProcessOutcome"/>.
+        /// The Status of the <see cref="Outcome"/>.
         /// Indicates a high level outcome of the process as a Success, Warning or Error.
         /// </summary>
         public OutcomeStatus Status { get; }
 
         /// <summary>
-        /// Initializes a new Instance of the <see cref="ProcessOutcome"/> class, with a required <see cref="OutcomeStatus"/> and an optional <see cref="Exception"/>.
+        /// Initializes a new Instance of the <see cref="Outcome"/> class, with a required <see cref="OutcomeStatus"/> and an optional <see cref="Exception"/>.
         /// </summary>
-        /// <param name="status">The status for the <see cref="ProcessOutcome"/>, indicates high level outcome of the process </param>
+        /// <param name="status">The status for the <see cref="Outcome"/>, indicates high level outcome of the process </param>
         /// <param name="exception">The optional exception associated with the warning or error</param>
-        public ProcessOutcome(OutcomeStatus status, Exception? exception = null)
+        public Outcome(OutcomeStatus status, Exception? exception = null)
         {
             Status = status;
 

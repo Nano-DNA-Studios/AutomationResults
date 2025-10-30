@@ -4,12 +4,12 @@ using System;
 namespace NanoDNA.AutomationResults.Tests
 {
     /// <summary>
-    /// Tests for the <see cref="ProcessOutcome"/> class.
+    /// Tests for the <see cref="Outcome"/> class.
     /// </summary>
-    internal class ProcessOutcomeTests
+    internal class OutcomeTests
     {
         /// <summary>
-        /// Tests the <see cref="ProcessOutcome"/> constructor with various <see cref="OutcomeStatus"/> and optional <see cref="Exception"/>.
+        /// Tests the <see cref="Outcome"/> constructor with various <see cref="OutcomeStatus"/> and optional <see cref="Exception"/>.
         /// </summary>
         [Test]
         public void TestProcessOutcomeConstructor()
@@ -21,7 +21,7 @@ namespace NanoDNA.AutomationResults.Tests
             Exception warningException = new Exception("Warning occurred");
             Exception errorException = new Exception("Error occurred");
 
-            ProcessOutcome outcomeSuccess = new ProcessOutcome(statusSuccess);
+            Outcome outcomeSuccess = new Outcome(statusSuccess);
             Assert.That(outcomeSuccess, Is.Not.Null);
             Assert.That(outcomeSuccess.Status, Is.EqualTo(statusSuccess));
             Assert.That(outcomeSuccess.IsSuccess, Is.True);
@@ -30,7 +30,7 @@ namespace NanoDNA.AutomationResults.Tests
             Assert.That(outcomeSuccess.HasException, Is.False);
             Assert.That(outcomeSuccess.Exception, Is.Null);
 
-            ProcessOutcome outcomeWarning = new ProcessOutcome(statusWarning, warningException);
+            Outcome outcomeWarning = new Outcome(statusWarning, warningException);
             Assert.That(outcomeWarning, Is.Not.Null);
             Assert.That(outcomeWarning.Status, Is.EqualTo(statusWarning));
             Assert.That(outcomeWarning.IsSuccess, Is.False);
@@ -40,7 +40,7 @@ namespace NanoDNA.AutomationResults.Tests
             Assert.That(outcomeWarning.Exception, Is.Not.Null);
             Assert.That(outcomeWarning.Exception.Message, Is.EqualTo(warningException.Message));
 
-            ProcessOutcome outcomeError = new ProcessOutcome(statusError, errorException);
+            Outcome outcomeError = new Outcome(statusError, errorException);
             Assert.That(outcomeError, Is.Not.Null);
             Assert.That(outcomeError.Status, Is.EqualTo(statusError));
             Assert.That(outcomeError.IsSuccess, Is.False);
@@ -52,7 +52,7 @@ namespace NanoDNA.AutomationResults.Tests
         }
 
         /// <summary>
-        /// Tests the <see cref="ProcessOutcome"/> constructor with various <see cref="OutcomeStatus"/> and no <see cref="Exception"/>.
+        /// Tests the <see cref="Outcome"/> constructor with various <see cref="OutcomeStatus"/> and no <see cref="Exception"/>.
         /// </summary>
         [Test]
         public void TestProcessOutcomeConstructorNoException()
@@ -61,7 +61,7 @@ namespace NanoDNA.AutomationResults.Tests
             OutcomeStatus statusWarning = OutcomeStatus.Warning;
             OutcomeStatus statusError = OutcomeStatus.Error;
 
-            ProcessOutcome outcomeSuccess = new ProcessOutcome(statusSuccess);
+            Outcome outcomeSuccess = new Outcome(statusSuccess);
             Assert.That(outcomeSuccess, Is.Not.Null);
             Assert.That(outcomeSuccess.Status, Is.EqualTo(statusSuccess));
             Assert.That(outcomeSuccess.IsSuccess, Is.True);
@@ -70,7 +70,7 @@ namespace NanoDNA.AutomationResults.Tests
             Assert.That(outcomeSuccess.HasException, Is.False);
             Assert.That(outcomeSuccess.Exception, Is.Null);
 
-            ProcessOutcome outcomeWarning = new ProcessOutcome(statusWarning);
+            Outcome outcomeWarning = new Outcome(statusWarning);
             Assert.That(outcomeWarning, Is.Not.Null);
             Assert.That(outcomeWarning.Status, Is.EqualTo(statusWarning));
             Assert.That(outcomeWarning.IsSuccess, Is.False);
@@ -79,7 +79,7 @@ namespace NanoDNA.AutomationResults.Tests
             Assert.That(outcomeWarning.HasException, Is.False);
             Assert.That(outcomeWarning.Exception, Is.Null);
 
-            ProcessOutcome outcomeError = new ProcessOutcome(statusError);
+            Outcome outcomeError = new Outcome(statusError);
             Assert.That(outcomeError, Is.Not.Null);
             Assert.That(outcomeError.Status, Is.EqualTo(statusError));
             Assert.That(outcomeError.IsSuccess, Is.False);
@@ -90,24 +90,24 @@ namespace NanoDNA.AutomationResults.Tests
         }
 
         /// <summary>
-        /// Tests the <see cref="ProcessOutcome.HasException"/> property with various scenarios.
+        /// Tests the <see cref="Outcome.HasException"/> property with various scenarios.
         /// </summary>
         [Test]
         public void TestProcessOutcomeHasException()
         {
             Exception testException = new Exception("Test exception");
 
-            ProcessOutcome outcomeWithException = new ProcessOutcome(OutcomeStatus.Error, testException);
+            Outcome outcomeWithException = new Outcome(OutcomeStatus.Error, testException);
             Assert.That(outcomeWithException, Is.Not.Null);
             Assert.That(outcomeWithException.HasException, Is.True);
             Assert.That(outcomeWithException.Exception, Is.EqualTo(testException));
 
-            ProcessOutcome outcomeWithoutException = new ProcessOutcome(OutcomeStatus.Success);
+            Outcome outcomeWithoutException = new Outcome(OutcomeStatus.Success);
             Assert.That(outcomeWithoutException, Is.Not.Null);
             Assert.That(outcomeWithoutException.HasException, Is.False);
             Assert.That(outcomeWithoutException.Exception, Is.Null);
 
-            ProcessOutcome outcomeWithNullException = new ProcessOutcome(OutcomeStatus.Success, null);
+            Outcome outcomeWithNullException = new Outcome(OutcomeStatus.Success, null);
             Assert.That(outcomeWithNullException, Is.Not.Null);
             Assert.That(outcomeWithNullException.HasException, Is.False);
             Assert.That(outcomeWithNullException.Exception, Is.Null);
