@@ -102,36 +102,33 @@ namespace NanoDNA.AutomationResults.Tests
         {
             string testMessage = "This is a test message";
 
-            Result<string> result = new Result<string>(ResultStatus.Success, message: testMessage);
+            Result result = new Result(ResultStatus.Success, testMessage);
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Success));
             Assert.That(result.IsSuccess, Is.True);
             Assert.That(result.IsWarning, Is.False);
             Assert.That(result.IsError, Is.False);
-            Assert.That(result.HasData, Is.False);
             Assert.That(result.HasMessage, Is.True);
             Assert.That(result.Message, Is.EqualTo(testMessage));
 
-            result = new Result<string>(ResultStatus.Warning, message: testMessage);
+            result = new Result(ResultStatus.Warning, testMessage);
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Warning));
             Assert.That(result.IsSuccess, Is.False);
             Assert.That(result.IsWarning, Is.True);
             Assert.That(result.IsError, Is.False);
-            Assert.That(result.HasData, Is.False);
             Assert.That(result.HasMessage, Is.True);
             Assert.That(result.Message, Is.EqualTo(testMessage));
 
-            result = new Result<string>(ResultStatus.Error, message: testMessage);
+            result = new Result(ResultStatus.Error, testMessage);
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Error));
             Assert.That(result.IsSuccess, Is.False);
             Assert.That(result.IsWarning, Is.False);
             Assert.That(result.IsError, Is.True);
-            Assert.That(result.HasData, Is.False);
             Assert.That(result.HasMessage, Is.True);
             Assert.That(result.Message, Is.EqualTo(testMessage));
         }
@@ -142,36 +139,33 @@ namespace NanoDNA.AutomationResults.Tests
         [Test]
         public void TestResultConstructorNoDataNoMessage()
         {
-            Result<string> result = new Result<string>(ResultStatus.Success);
+            Result result = new Result(ResultStatus.Success);
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Success));
             Assert.That(result.IsSuccess, Is.True);
             Assert.That(result.IsWarning, Is.False);
             Assert.That(result.IsError, Is.False);
-            Assert.That(result.HasData, Is.False);
             Assert.That(result.HasMessage, Is.False);
             Assert.That(result.Message, Is.Null);
 
-            result = new Result<string>(ResultStatus.Warning);
+            result = new Result(ResultStatus.Warning);
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Warning));
             Assert.That(result.IsSuccess, Is.False);
             Assert.That(result.IsWarning, Is.True);
             Assert.That(result.IsError, Is.False);
-            Assert.That(result.HasData, Is.False);
             Assert.That(result.HasMessage, Is.False);
             Assert.That(result.Message, Is.Null);
 
-            result = new Result<string>(ResultStatus.Error);
+            result = new Result(ResultStatus.Error);
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Error));
             Assert.That(result.IsSuccess, Is.False);
             Assert.That(result.IsWarning, Is.False);
             Assert.That(result.IsError, Is.True);
-            Assert.That(result.HasData, Is.False);
             Assert.That(result.HasMessage, Is.False);
             Assert.That(result.Message, Is.Null);
         }
@@ -528,7 +522,7 @@ namespace NanoDNA.AutomationResults.Tests
         }
 
         /// <summary>
-        /// Tests the <see cref="Result{T}.HasMessage"/> property of the <see cref="Result{T}"/> class.
+        /// Tests the <see cref="Result.HasMessage"/> property of the <see cref="Result"/> class.
         /// </summary>
         [Test]
         public void TestResultHasMessage()
@@ -603,27 +597,34 @@ namespace NanoDNA.AutomationResults.Tests
             Assert.That(resultNullData.Data, Is.Null);
             Assert.That(resultNullData.HasMessage, Is.True);
             Assert.That(resultNullData.Message, Is.EqualTo(testMessage));
+
+            Result<int> resultNonNullData = new Result<int>(status, message: testMessage);
+            Assert.That(resultNonNullData, Is.Not.Null);
+            Assert.That(resultNonNullData.HasData, Is.True);
+            Assert.That(resultNonNullData.Data, Is.EqualTo(0));
+            Assert.That(resultNonNullData.HasMessage, Is.True);
+            Assert.That(resultNonNullData.Message, Is.EqualTo(testMessage));
         }
 
         /// <summary>
-        /// Tests the <see cref="Result{T}.IsSuccess"/> property of the <see cref="Result{T}"/> class.
+        /// Tests the <see cref="Result.IsSuccess"/> property of the <see cref="Result"/> class.
         /// </summary>
         [Test]
         public void TestResultIsSuccess()
         {
-            Result<string> result = new Result<string>(ResultStatus.Success);
+            Result result = new Result(ResultStatus.Success);
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Success));
             Assert.That(result.IsSuccess, Is.True);
 
-            result = new Result<string>(ResultStatus.Warning);
+            result = new Result(ResultStatus.Warning);
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Warning));
             Assert.That(result.IsSuccess, Is.False);
 
-            result = new Result<string>(ResultStatus.Error);
+            result = new Result(ResultStatus.Error);
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Error));
@@ -631,24 +632,24 @@ namespace NanoDNA.AutomationResults.Tests
         }
 
         /// <summary>
-        /// Tests the <see cref="Result{T}.IsWarning"/> property of the <see cref="Result{T}"/> class.
+        /// Tests the <see cref="Result.IsWarning"/> property of the <see cref="Result"/> class.
         /// </summary>
         [Test]
         public void TestResultIsWarning()
         {
-            Result<string> result = new Result<string>(ResultStatus.Success);
+            Result result = new Result(ResultStatus.Success);
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Success));
             Assert.That(result.IsWarning, Is.False);
 
-            result = new Result<string>(ResultStatus.Warning);
+            result = new Result(ResultStatus.Warning);
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Warning));
             Assert.That(result.IsWarning, Is.True);
 
-            result = new Result<string>(ResultStatus.Error);
+            result = new Result(ResultStatus.Error);
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Error));
@@ -656,24 +657,24 @@ namespace NanoDNA.AutomationResults.Tests
         }
 
         /// <summary>
-        /// Tests the <see cref="Result{T}.IsError"/> property of the <see cref="Result{T}"/> class.
+        /// Tests the <see cref="Result.IsError"/> property of the <see cref="Result"/> class.
         /// </summary>
         [Test]
         public void TestResultIsError()
         {
-            Result<string> result = new Result<string>(ResultStatus.Success);
+            Result result = new Result(ResultStatus.Success);
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Success));
             Assert.That(result.IsError, Is.False);
 
-            result = new Result<string>(ResultStatus.Warning);
+            result = new Result(ResultStatus.Warning);
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Warning));
             Assert.That(result.IsError, Is.False);
 
-            result = new Result<string>(ResultStatus.Error);
+            result = new Result(ResultStatus.Error);
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Error));
