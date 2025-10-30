@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project>
-	
+
 	<!-- Project Owner and Version Metadata -->
 	<PropertyGroup>
 		<Company>NanoDNA Studios</Company>
@@ -12,8 +12,7 @@
 	<!-- Repo Info -->
 	<PropertyGroup>
 		<RepositoryType>git</RepositoryType>
-		<RepositoryName>AutomationResults</RepositoryName>
-		<RepositoryUrl>https://github.com/Nano-DNA-Studios/$(RepositoryName)</RepositoryUrl>
+		<RepositoryUrl>https://github.com/Nano-DNA-Studios/AutomationResults</RepositoryUrl>
 	</PropertyGroup>
 
 	<!-- Project Configuration Metadata -->
@@ -23,12 +22,12 @@
 		<Configurations>Debug;Release</Configurations>
 		<Platforms>AnyCPU;x64;x86;ARM64;ARM32</Platforms>
 	</PropertyGroup>
-	
+
 	<!-- Building / Publishing Metadata -->
 	<PropertyGroup>
 		<PackageOutputPath>$(SolutionDir)nupkg</PackageOutputPath>
 	</PropertyGroup>
-	
+
 	<!-- Miscellanious -->
 	<PropertyGroup>
 		<GenerateDocumentationFile>True</GenerateDocumentationFile>
@@ -36,6 +35,6 @@
 		<EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
 		<CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
 	</PropertyGroup>
-	
+
 </Project>
 
