@@ -86,7 +86,7 @@ namespace NanoDNA.AutomationResults.Tests
             ProcessStatus status = ProcessStatus.Success;
             string message = "Process completed successfully.";
 
-            Result<ProcessResult> result = new Result<ProcessResult>(new ProcessResult(status, 0), message);
+            Result<ProcessResult> result = new Result<ProcessResult>(ResultStatus.Success, new ProcessResult(status, 0), message);
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Data.Status, Is.EqualTo(status));
             Assert.That(result.Data.ExitCode, Is.EqualTo(0));

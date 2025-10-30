@@ -9,14 +9,14 @@ namespace NanoDNA.AutomationResults.Tests
     internal class OutcomeTests
     {
         /// <summary>
-        /// Tests the <see cref="Outcome"/> constructor with various <see cref="OutcomeStatus"/> and optional <see cref="Exception"/>.
+        /// Tests the <see cref="Outcome"/> constructor with various <see cref="ResultStatus"/> and optional <see cref="Exception"/>.
         /// </summary>
         [Test]
         public void TestProcessOutcomeConstructor()
         {
-            OutcomeStatus statusSuccess = OutcomeStatus.Success;
-            OutcomeStatus statusWarning = OutcomeStatus.Warning;
-            OutcomeStatus statusError = OutcomeStatus.Error;
+            ResultStatus statusSuccess = ResultStatus.Success;
+            ResultStatus statusWarning = ResultStatus.Warning;
+            ResultStatus statusError = ResultStatus.Error;
 
             Exception warningException = new Exception("Warning occurred");
             Exception errorException = new Exception("Error occurred");
@@ -52,14 +52,14 @@ namespace NanoDNA.AutomationResults.Tests
         }
 
         /// <summary>
-        /// Tests the <see cref="Outcome"/> constructor with various <see cref="OutcomeStatus"/> and no <see cref="Exception"/>.
+        /// Tests the <see cref="Outcome"/> constructor with various <see cref="ResultStatus"/> and no <see cref="Exception"/>.
         /// </summary>
         [Test]
         public void TestProcessOutcomeConstructorNoException()
         {
-            OutcomeStatus statusSuccess = OutcomeStatus.Success;
-            OutcomeStatus statusWarning = OutcomeStatus.Warning;
-            OutcomeStatus statusError = OutcomeStatus.Error;
+            ResultStatus statusSuccess = ResultStatus.Success;
+            ResultStatus statusWarning = ResultStatus.Warning;
+            ResultStatus statusError = ResultStatus.Error;
 
             Outcome outcomeSuccess = new Outcome(statusSuccess);
             Assert.That(outcomeSuccess, Is.Not.Null);
@@ -97,17 +97,17 @@ namespace NanoDNA.AutomationResults.Tests
         {
             Exception testException = new Exception("Test exception");
 
-            Outcome outcomeWithException = new Outcome(OutcomeStatus.Error, testException);
+            Outcome outcomeWithException = new Outcome(ResultStatus.Error, testException);
             Assert.That(outcomeWithException, Is.Not.Null);
             Assert.That(outcomeWithException.HasException, Is.True);
             Assert.That(outcomeWithException.Exception, Is.EqualTo(testException));
 
-            Outcome outcomeWithoutException = new Outcome(OutcomeStatus.Success);
+            Outcome outcomeWithoutException = new Outcome(ResultStatus.Success);
             Assert.That(outcomeWithoutException, Is.Not.Null);
             Assert.That(outcomeWithoutException.HasException, Is.False);
             Assert.That(outcomeWithoutException.Exception, Is.Null);
 
-            Outcome outcomeWithNullException = new Outcome(OutcomeStatus.Success, null);
+            Outcome outcomeWithNullException = new Outcome(ResultStatus.Success, null);
             Assert.That(outcomeWithNullException, Is.Not.Null);
             Assert.That(outcomeWithNullException.HasException, Is.False);
             Assert.That(outcomeWithNullException.Exception, Is.Null);
