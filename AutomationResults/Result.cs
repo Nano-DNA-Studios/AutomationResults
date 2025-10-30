@@ -2,7 +2,7 @@
 {
     /// <summary>
     /// Represents the Result of an Operation.
-    /// Stores a payload within <see cref="Data"/> and an Optional <see cref="Message"/>
+    /// Stores a status within <see cref="Status"/>, payload within <see cref="Data"/> and an Optional <see cref="Message"/>
     /// </summary>
     /// <typeparam name="T">The Type of the Payload stored within <see cref="Data"/></typeparam>
     public class Result<T>
@@ -14,9 +14,14 @@
         public string? Message { get; }
 
         /// <summary>
-        /// The payload associated with the result
+        /// The payload associated with the Result
         /// </summary>
-        public T Data { get; }
+        public T? Data { get; }
+
+        /// <summary>
+        /// The status of the Result, can be Success, Warning or Error
+        /// </summary>
+        public ResultStatus Status { get; }
 
         /// <summary>
         /// True if <see cref="Message"/> is not empty, <see langword="null"/> or whitespace
@@ -24,13 +29,37 @@
         public bool HasMessage => !string.IsNullOrWhiteSpace(Message);
 
         /// <summary>
+        /// True if <see cref="Data"/> is not <see langword="null"/>
+        /// </summary>
+        public bool HasData => Data is not null;
+
+        /// <summary>
+        /// True if the <see cref="Status"/> is <see cref="ResultStatus.Success"/>
+        /// </summary>
+        public bool IsSuccess => Status == ResultStatus.Success;
+
+        /// <summary>
+        /// True if the <see cref="Status"/> is <see cref="ResultStatus.Warning"/>
+        /// </summary>
+        public bool IsWarning => Status == ResultStatus.Warning;
+
+        /// <summary>
+        /// True if the <see cref="Status"/> is <see cref="ResultStatus.Error"/>
+        /// </summary>
+        public bool IsError => Status == ResultStatus.Error;
+
+        /// <summary>
         /// Initializes a new Instance of the <see cref="Result{T}"/> class, a data payload must be provided with an optional message 
         /// </summary>
+        /// <param name="status">The status of the Result</param>
         /// <param name="data">The data payload for the Result</param>
-        /// <param name="message">The optional message explaining the result</param>
-        public Result(T data, string? message = null)
+        /// <param name="message">The optional message explaining the Result</param>
+        public Result(ResultStatus status, T? data = default, string? message = null)
         {
-            Data = data;
+            Status = status;
+
+            if (data is not null)
+                Data = data;
 
             if (!string.IsNullOrWhiteSpace(message))
                 Message = message;

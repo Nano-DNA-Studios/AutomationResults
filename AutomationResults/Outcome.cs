@@ -4,7 +4,7 @@ namespace NanoDNA.AutomationResults
 {
     /// <summary>
     /// Represents the Outcome of a Process.
-    /// Stores a <see cref="OutcomeStatus"/> and an optional <see cref="Exception"/> if an Error occurred.
+    /// Stores a <see cref="ResultStatus"/> and an optional <see cref="Exception"/> if an Error occurred.
     /// Used to return a more detailed outcome of a Process than a simple Success/Failure boolean.
     /// </summary>
     public class Outcome
@@ -21,32 +21,32 @@ namespace NanoDNA.AutomationResults
         public bool HasException => Exception is not null;
 
         /// <summary>
-        /// True if the <see cref="Status"/> is <see cref="OutcomeStatus.Success"/>
+        /// True if the <see cref="Status"/> is <see cref="ResultStatus.Success"/>
         /// </summary>
-        public bool IsSuccess => Status == OutcomeStatus.Success;
+        public bool IsSuccess => Status == ResultStatus.Success;
 
         /// <summary>
-        /// True if the <see cref="Status"/> is <see cref="OutcomeStatus.Warning"/>
+        /// True if the <see cref="Status"/> is <see cref="ResultStatus.Warning"/>
         /// </summary>
-        public bool IsWarning => Status == OutcomeStatus.Warning;
+        public bool IsWarning => Status == ResultStatus.Warning;
 
         /// <summary>
-        /// True if the <see cref="Status"/> is <see cref="OutcomeStatus.Error"/>
+        /// True if the <see cref="Status"/> is <see cref="ResultStatus.Error"/>
         /// </summary>
-        public bool IsError => Status == OutcomeStatus.Error;
+        public bool IsError => Status == ResultStatus.Error;
 
         /// <summary>
         /// The Status of the <see cref="Outcome"/>.
         /// Indicates a high level outcome of the process as a Success, Warning or Error.
         /// </summary>
-        public OutcomeStatus Status { get; }
+        public ResultStatus Status { get; }
 
         /// <summary>
-        /// Initializes a new Instance of the <see cref="Outcome"/> class, with a required <see cref="OutcomeStatus"/> and an optional <see cref="Exception"/>.
+        /// Initializes a new Instance of the <see cref="Outcome"/> class, with a required <see cref="ResultStatus"/> and an optional <see cref="Exception"/>.
         /// </summary>
         /// <param name="status">The status for the <see cref="Outcome"/>, indicates high level outcome of the process </param>
         /// <param name="exception">The optional exception associated with the warning or error</param>
-        public Outcome(OutcomeStatus status, Exception? exception = null)
+        public Outcome(ResultStatus status, Exception? exception = null)
         {
             Status = status;
 
