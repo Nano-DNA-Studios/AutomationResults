@@ -2,9 +2,8 @@
 {
     /// <summary>
     /// Represents the Result of an Operation.
-    /// Stores a status within <see cref="Status"/>, payload within <see cref="Data"/> and an Optional <see cref="Message"/>
+    /// Stores a status within <see cref="Status"/> and an Optional <see cref="Message"/>
     /// </summary>
-    /// <typeparam name="T">The Type of the Payload stored within <see cref="Data"/></typeparam>
     public class Result
     {
         /// <summary>
