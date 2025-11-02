@@ -54,10 +54,7 @@ jobs:
   build-source:
     needs: setup
     runs-on: ["self-hosted", "run-${{github.run_id}}"]
-    strategy:
-      matrix:
-        platforms: ["win-x64", "win-x86", "linux-x64", "linux-arm64", "osx-x64", "osx-arm64"]
     steps:
       - name: Build as Standalone Source
         shell: bash
-        run: dotnet build ${{ github.event.repository.name }}/${{ github.event.repository.name }}.csproj -c Release -r "${{ matrix.platforms }}" --self-contained true
+        run: dotnet build ${{ github.event.repository.name }}/${{ github.event.repository.name }}.csproj -c Release --self-contained true
