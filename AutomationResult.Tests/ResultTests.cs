@@ -286,6 +286,12 @@ namespace NanoDNA.AutomationResults.Tests
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Warning));
             Assert.That(result.IsSuccess, Is.False);
 
+            result = new Result(ResultStatus.Cancelled);
+
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.Status, Is.EqualTo(ResultStatus.Cancelled));
+            Assert.That(result.IsSuccess, Is.False);
+
             result = new Result(ResultStatus.Error);
 
             Assert.That(result, Is.Not.Null);
@@ -311,11 +317,48 @@ namespace NanoDNA.AutomationResults.Tests
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Warning));
             Assert.That(result.IsWarning, Is.True);
 
+            result = new Result(ResultStatus.Cancelled);
+
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.Status, Is.EqualTo(ResultStatus.Cancelled));
+            Assert.That(result.IsWarning, Is.False);
+
             result = new Result(ResultStatus.Error);
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Error));
             Assert.That(result.IsWarning, Is.False);
+        }
+
+        /// <summary>
+        /// Tests the <see cref="Result.IsCancelled"/> property of the <see cref="Result"/> class.
+        /// </summary>
+        [Test]
+        public void TestResultIsCancelled()
+        {
+            Result result = new Result(ResultStatus.Success);
+
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.Status, Is.EqualTo(ResultStatus.Success));
+            Assert.That(result.IsCancelled, Is.False);
+
+            result = new Result(ResultStatus.Warning);
+
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.Status, Is.EqualTo(ResultStatus.Warning));
+            Assert.That(result.IsCancelled, Is.False);
+
+            result = new Result(ResultStatus.Cancelled);
+
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.Status, Is.EqualTo(ResultStatus.Cancelled));
+            Assert.That(result.IsCancelled, Is.True);
+
+            result = new Result(ResultStatus.Error);
+
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.Status, Is.EqualTo(ResultStatus.Error));
+            Assert.That(result.IsCancelled, Is.False);
         }
 
         /// <summary>
@@ -334,6 +377,12 @@ namespace NanoDNA.AutomationResults.Tests
 
             Assert.That(result, Is.Not.Null);
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Warning));
+            Assert.That(result.IsError, Is.False);
+
+            result = new Result(ResultStatus.Cancelled);
+
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.Status, Is.EqualTo(ResultStatus.Cancelled));
             Assert.That(result.IsError, Is.False);
 
             result = new Result(ResultStatus.Error);

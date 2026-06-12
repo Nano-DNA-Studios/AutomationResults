@@ -33,6 +33,11 @@
         public bool IsWarning => Status == ResultStatus.Warning;
 
         /// <summary>
+        /// True if the <see cref="Status"/> is <see cref="ResultStatus.Cancelled"/> 
+        /// </summary>
+        public bool IsCancelled => Status == ResultStatus.Cancelled;
+
+        /// <summary>
         /// True if the <see cref="Status"/> is <see cref="ResultStatus.Error"/>
         /// </summary>
         public bool IsError => Status == ResultStatus.Error;
