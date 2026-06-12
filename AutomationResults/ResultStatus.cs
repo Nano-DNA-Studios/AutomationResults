@@ -17,6 +17,11 @@ namespace NanoDNA.AutomationResults
         Warning,
 
         /// <summary>
+        /// Indicates the process was Cancelled
+        /// </summary>
+        Cancelled,
+
+        /// <summary>
         /// Indicates the process completed with serious Errors
         /// </summary>
         Error
