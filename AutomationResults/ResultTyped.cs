@@ -19,12 +19,13 @@ namespace NanoDNA.AutomationResults
         public bool HasData => Data is not null;
 
         /// <summary>
-        /// Initializes a new Instance of the <see cref="Result{T}"/> class, a data payload must be provided with an optional message 
+        /// Initializes a new Instance of the <see cref="Result{T}"/> class, a data payload must be provided with an optional message and stack trace
         /// </summary>
         /// <param name="status">The status of the Result</param>
         /// <param name="data">The data payload for the Result</param>
         /// <param name="message">The optional message explaining the Result</param>
-        public Result(ResultStatus status, T? data = default, string? message = null) : base(status, message)
+        /// <param name="stackTrace">The optional stack trace or diagnostic output describing an error</param>
+        public Result(ResultStatus status, T? data = default, string? message = null, string? stackTrace = null) : base(status, message, stackTrace)
         {
             if (data is not null)
                 Data = data;

@@ -13,6 +13,12 @@
         public string? Message { get; }
 
         /// <summary>
+        /// Optional stack trace or diagnostic output describing an error or failure
+        /// Can be <see langword="null"/> or whitespacel 
+        /// </summary>
+        public string? StackTrace { get; }
+
+        /// <summary>
         /// The status of the Result, can be Success, Warning or Error
         /// </summary>
         public ResultStatus Status { get; }
@@ -21,6 +27,11 @@
         /// True if <see cref="Message"/> is not empty, <see langword="null"/> or whitespace
         /// </summary>
         public bool HasMessage => !string.IsNullOrWhiteSpace(Message);
+
+        /// <summary>
+        /// True if <see cref="StackTrace"/> is not empty, <see langword="null"/> or whitespace
+        /// </summary>
+        public bool HasStackTrace => !string.IsNullOrWhiteSpace(StackTrace);
 
         /// <summary>
         /// True if the <see cref="Status"/> is <see cref="ResultStatus.Success"/>
@@ -43,16 +54,20 @@
         public bool IsError => Status == ResultStatus.Error;
 
         /// <summary>
-        /// Initializes a new Instance of the <see cref="Result{T}"/> class, a data payload must be provided with an optional message 
+        /// Initializes a new Instance of the <see cref="Result"/> class, a status must be provided with an optional message and stack trace
         /// </summary>
         /// <param name="status">The status of the Result</param>
         /// <param name="message">The optional message explaining the Result</param>
-        public Result(ResultStatus status, string? message = null)
+        /// <param name="stackTrace">The optional stack trace or diagnostic output describing an error</param>
+        public Result(ResultStatus status, string? message = null, string? stackTrace = null)
         {
             Status = status;
 
             if (!string.IsNullOrWhiteSpace(message))
                 Message = message;
+
+            if (!string.IsNullOrWhiteSpace(stackTrace))
+                StackTrace = stackTrace;
         }
     }
 }

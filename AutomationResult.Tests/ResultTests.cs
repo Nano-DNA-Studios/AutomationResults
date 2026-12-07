@@ -391,5 +391,82 @@ namespace NanoDNA.AutomationResults.Tests
             Assert.That(result.Status, Is.EqualTo(ResultStatus.Error));
             Assert.That(result.IsError, Is.True);
         }
+
+        /// <summary>
+        /// Tests the Initialization of <see cref="Result"/> and <see cref="Result{T}"/> with a stack trace.
+        /// </summary>
+        [Test]
+        public void TestResultConstructorWithStackTrace()
+        {
+            string testMessage = "Operation failed";
+            string testStackTrace = "at Program.Main() in Program.cs:line 10";
+
+            Result result = new Result(ResultStatus.Error, testMessage, testStackTrace);
+
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.Status, Is.EqualTo(ResultStatus.Error));
+            Assert.That(result.HasMessage, Is.True);
+            Assert.That(result.Message, Is.EqualTo(testMessage));
+            Assert.That(result.HasStackTrace, Is.True);
+            Assert.That(result.StackTrace, Is.EqualTo(testStackTrace));
+
+            Result<int> typedResult = new Result<int>(ResultStatus.Error, 1, testMessage, testStackTrace);
+
+            Assert.That(typedResult, Is.Not.Null);
+            Assert.That(typedResult.Status, Is.EqualTo(ResultStatus.Error));
+            Assert.That(typedResult.HasData, Is.True);
+            Assert.That(typedResult.Data, Is.EqualTo(1));
+            Assert.That(typedResult.HasMessage, Is.True);
+            Assert.That(typedResult.Message, Is.EqualTo(testMessage));
+            Assert.That(typedResult.HasStackTrace, Is.True);
+            Assert.That(typedResult.StackTrace, Is.EqualTo(testStackTrace));
+
+            Result stackTraceOnly = new Result(ResultStatus.Error, stackTrace: testStackTrace);
+
+            Assert.That(stackTraceOnly.HasMessage, Is.False);
+            Assert.That(stackTraceOnly.Message, Is.Null);
+            Assert.That(stackTraceOnly.HasStackTrace, Is.True);
+            Assert.That(stackTraceOnly.StackTrace, Is.EqualTo(testStackTrace));
+        }
+
+        /// <summary>
+        /// Tests the <see cref="Result.HasStackTrace"/> property of the <see cref="Result"/> and <see cref="Result{T}"/> classes.
+        /// </summary>
+        [Test]
+        public void TestResultHasStackTrace()
+        {
+            ResultStatus status = ResultStatus.Error;
+            string testValue = "Test";
+            string testMessage = "Test Message";
+            string testStackTrace = "Error line 1\nError line 2";
+
+            Result<string> result = new Result<string>(status, testValue, testMessage, testStackTrace);
+            Assert.That(result.HasStackTrace, Is.True);
+            Assert.That(result.StackTrace, Is.EqualTo(testStackTrace));
+
+            Result<string> resultNoStackTrace = new Result<string>(status, testValue, testMessage);
+            Assert.That(resultNoStackTrace.HasStackTrace, Is.False);
+            Assert.That(resultNoStackTrace.StackTrace, Is.Null);
+
+            Result<string> resultNullStackTrace = new Result<string>(status, testValue, testMessage, null);
+            Assert.That(resultNullStackTrace.HasStackTrace, Is.False);
+            Assert.That(resultNullStackTrace.StackTrace, Is.Null);
+
+            Result<string> resultEmptyStackTrace = new Result<string>(status, testValue, testMessage, "");
+            Assert.That(resultEmptyStackTrace.HasStackTrace, Is.False);
+            Assert.That(resultEmptyStackTrace.StackTrace, Is.Null);
+
+            Result<string> resultWhitespaceStackTrace = new Result<string>(status, testValue, testMessage, "   ");
+            Assert.That(resultWhitespaceStackTrace.HasStackTrace, Is.False);
+            Assert.That(resultWhitespaceStackTrace.StackTrace, Is.Null);
+
+            Result baseNoStackTrace = new Result(status, testMessage);
+            Assert.That(baseNoStackTrace.HasStackTrace, Is.False);
+            Assert.That(baseNoStackTrace.StackTrace, Is.Null);
+
+            Result baseWhitespaceStackTrace = new Result(status, testMessage, " ");
+            Assert.That(baseWhitespaceStackTrace.HasStackTrace, Is.False);
+            Assert.That(baseWhitespaceStackTrace.StackTrace, Is.Null);
+        }
     }
 }
